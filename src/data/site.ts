@@ -5,9 +5,13 @@ export const siteMeta = {
   legalName: 'Associação Pollux – Tecnologias Espaciais',
   founded: 2021,
   location: {
-    pt: 'Rua Larga — Departamento de Física, Universidade de Coimbra',
-    en: 'Rua Larga — Department of Physics, University of Coimbra',
+    pt: 'Departamento de Física, Universidade de Coimbra · Rua Larga, 3004-516 Coimbra',
+    en: 'Department of Physics, University of Coimbra · Rua Larga, 3004-516 Coimbra',
   },
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=Departamento+de+F%C3%ADsica+Universidade+de+Coimbra+Rua+Larga&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  mapDirectUrl:
+    'https://maps.google.com/?q=Departamento+de+F%C3%ADsica,+Universidade+de+Coimbra,+Rua+Larga',
   emails: {
     general: 'presidencia@polluxspace.pt',
     commercial: 'comercial@polluxspace.pt',
@@ -24,12 +28,47 @@ export const siteMeta = {
   },
 };
 
-export const navItems: { path: string; label: Localized }[] = [
+export interface NavItemConfig {
+  id: string;
+  label: Localized;
+  path?: string;
+  children?: { path: string; label: Localized }[];
+}
+
+export const navStructure: NavItemConfig[] = [
+  { id: 'home', path: '/', label: { pt: 'Início', en: 'Home' } },
+  {
+    id: 'about',
+    label: { pt: 'Sobre', en: 'About' },
+    children: [
+      { path: '/historia', label: { pt: 'A Nossa História', en: 'Our History' } },
+      { path: '/equipa', label: { pt: 'A Nossa Equipa', en: 'Our Team' } },
+      { path: '/documentos', label: { pt: 'Documentos', en: 'Documents' } },
+    ],
+  },
+  { id: 'projects', path: '/projetos', label: { pt: 'Projetos', en: 'Projects' } },
+  { id: 'services', path: '/servicos', label: { pt: 'Serviços', en: 'Services' } },
+  {
+    id: 'community',
+    label: { pt: 'Comunidade', en: 'Community' },
+    children: [
+      { path: '/genspace', label: { pt: 'GenSpace', en: 'GenSpace' } },
+      { path: '/acao-social', label: { pt: 'Ação Social & Imprensa', en: 'Social Action & Press' } },
+    ],
+  },
+  { id: 'recruitment', path: '/recrutamento', label: { pt: 'Recrutamento', en: 'Recruitment' } },
+  { id: 'contacts', path: '/contactos', label: { pt: 'Contactos', en: 'Contacts' } },
+];
+
+export const footerNavLinks: { path: string; label: Localized }[] = [
   { path: '/', label: { pt: 'Início', en: 'Home' } },
-  { path: '/sobre', label: { pt: 'Sobre', en: 'About' } },
+  { path: '/historia', label: { pt: 'História', en: 'History' } },
+  { path: '/equipa', label: { pt: 'Equipa', en: 'Team' } },
+  { path: '/documentos', label: { pt: 'Documentos', en: 'Documents' } },
   { path: '/projetos', label: { pt: 'Projetos', en: 'Projects' } },
   { path: '/servicos', label: { pt: 'Serviços', en: 'Services' } },
   { path: '/genspace', label: { pt: 'GenSpace', en: 'GenSpace' } },
+  { path: '/acao-social', label: { pt: 'Ação Social & Imprensa', en: 'Social Action & Press' } },
   { path: '/recrutamento', label: { pt: 'Recrutamento', en: 'Recruitment' } },
   { path: '/contactos', label: { pt: 'Contactos', en: 'Contacts' } },
 ];
@@ -64,29 +103,15 @@ export const homeContent = {
       pt: 'Para empresas e parceiros →',
       en: 'For companies and partners →',
     },
-    panelTag: {
-      pt: 'Em Destaque · 2026',
-      en: 'Active Focus · 2026',
+    photoCaption: {
+      pt: 'Missão estratosférica · Coimbra, Portugal',
+      en: 'Stratospheric mission · Coimbra, Portugal',
     },
-    panelItems: [
-      {
-        code: 'GALAPAGOS',
-        label: { pt: 'Balão estratosférico · Firmware ESP32 & sensores UV/luz', en: 'Stratospheric balloon · ESP32 firmware & UV/light sensors' },
-      },
-      {
-        code: 'MASCOTE 2.0',
-        label: { pt: 'Robótica · TUI, visão computacional & eletrónica', en: 'Robotics · TUI, computer vision & electronics' },
-      },
-      {
-        code: 'GEMINUS',
-        label: { pt: 'Lançado a 22/10/2024 · Aeródromo de Antanhol', en: 'Launched 22/10/2024 · Antanhol Airfield' },
-      },
-    ],
   },
   impactStats: [
     { value: '2021', label: { pt: 'Ano de fundação', en: 'Founded' } },
     { value: '3+', label: { pt: 'Balões estratosféricos', en: 'Stratospheric balloons' } },
-    { value: '10+', label: { pt: 'Projetos internos e externos', en: 'Internal & external projects' } },
+    { value: '15', label: { pt: 'Projetos documentados', en: 'Documented projects' } },
     { value: 'DF · UC', label: { pt: 'Departamento de Física, Coimbra', en: 'Department of Physics, Coimbra' } },
   ],
   featuredProjects: {
@@ -180,9 +205,9 @@ export const footerContent = {
     en: 'Space Technologies Junior Initiative based at the Department of Physics, University of Coimbra since 2021.',
   },
   columns: {
-    navigation: { pt: 'Navegação', en: 'Navigation' },
+    navigation: { pt: 'Institucional', en: 'About' },
+    explore: { pt: 'Explorar', en: 'Explore' },
     contacts: { pt: 'Contactos', en: 'Contacts' },
-    institutional: { pt: 'Institucional', en: 'Institutional' },
   },
   generalEmailLabel: { pt: 'Geral', en: 'General' },
   commercialEmailLabel: { pt: 'Comercial', en: 'Commercial' },

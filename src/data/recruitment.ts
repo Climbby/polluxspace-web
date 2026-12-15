@@ -1,7 +1,14 @@
 import type { FaqItem } from './types';
 
+export const recruitmentLinks = {
+  joinForm:
+    'https://docs.google.com/forms/d/e/1FAIpQLSeFVNCnZ9LyiWDogSbmC7rqDiseTjiH9BON0cl-Q-RiRpC-cA/viewform?usp=preview',
+  spontaneousForm:
+    'https://docs.google.com/forms/d/1p1G0V1pbuFOJcZESLm5xKWD-u6rKuXLtFxQvh_nX4O8/viewform',
+};
+
 export const recruitmentContent = {
-  eyebrow: { pt: 'Recrutamento Espontâneo', en: 'Spontaneous Recruitment' },
+  eyebrow: { pt: 'Recrutamento', en: 'Recruitment' },
   title: { pt: 'Junta-te à Pollux Space', en: 'Join Pollux Space' },
   subtitle: {
     pt: '...e desfruta da viagem! Trabalha em projetos reais do setor espacial enquanto estudas na Universidade de Coimbra.',
@@ -11,12 +18,14 @@ export const recruitmentContent = {
     pt: 'Procuramos estudantes com curiosidade, iniciativa e vontade de aprender — independentemente da faculdade ou da experiência prévia. Todas as áreas são bem-vindas.',
     en: 'We look for curious, motivated students eager to learn — regardless of faculty or prior experience. All academic backgrounds are welcome.',
   },
+  primaryFormCta: { pt: 'Junta-te a nós!', en: 'Join us!' },
+  spontaneousFormCta: { pt: 'Recrutamento Espontâneo', en: 'Spontaneous Application' },
   ctaTitle: { pt: 'Pronto para enviar candidatura?', en: 'Ready to apply?' },
   ctaDescription: {
-    pt: 'Envia um email de candidatura espontânea para Recursos Humanos com o teu curso, ano e o departamento que mais te interessa.',
-    en: 'Send a spontaneous application email to Human Resources with your degree, year, and the department that interests you most.',
+    pt: 'Preenche um dos formulários oficiais da Pollux Space ou envia um email direto para Recursos Humanos com o teu curso, ano e o departamento que mais te interessa.',
+    en: 'Fill out one of Pollux Space’s official application forms or send a direct email to Human Resources with your degree, year, and preferred department.',
   },
-  ctaButton: { pt: 'Enviar candidatura por email', en: 'Send email application' },
+  ctaButton: { pt: 'Enviar email para RH', en: 'Email HR directly' },
   trainingsTitle: { pt: 'Formação & Atividades para Trainees', en: 'Training & Trainee Activities' },
   trainings: [
     {

@@ -1,18 +1,16 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Briefcase, GraduationCap, Quote, Rocket } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, ExternalLink, GraduationCap, Quote, Rocket } from 'lucide-react';
 import { homeContent } from '../data/site';
 import { projectsData } from '../data/projects';
 import { partnersData, testimonialsData } from '../data/credibility';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/SectionHeader';
 import { ScopeBadge, StatusBadge } from '../components/StatusBadge';
-import { ProjectModal } from '../components/ProjectModal';
-import type { ProjectItem } from '../data/types';
+import { LocationMap } from '../components/LocationMap';
+import { asset } from '../lib/assets';
 
 export function HomePage() {
   const { lang, t } = useLanguage();
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const featured = projectsData.filter((p) => p.featured);
   const clientTestimonial = testimonialsData.find((item) => item.type === 'client');
@@ -23,13 +21,13 @@ export function HomePage() {
     <div>
       {/* Hero */}
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
+          <div className="lg:col-span-6">
             <p className="inline-flex items-center gap-2 rounded border border-[#C8E0EC] bg-[#EDF5FA] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#182649]">
-              <img src="/assets/pollux-rocket.png" alt="" className="h-3.5 w-3.5 object-contain" />
+              <img src={asset('assets/pollux-favicon.png')} alt="" className="h-3.5 w-3.5 object-contain" />
               {t(homeContent.hero.eyebrow)}
             </p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#182649] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#182649] sm:text-5xl">
               {t(homeContent.hero.title)}
             </h1>
             <p className="mt-2 font-[var(--font-heading)] text-xl font-semibold text-[#265399] sm:text-2xl">
@@ -65,34 +63,22 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-6">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#265399]">
-                  {t(homeContent.hero.panelTag)}
-                </span>
-                <span className="inline-flex h-2 w-2 rounded-full bg-[#265399]" aria-hidden="true" />
+          <div className="lg:col-span-6">
+            <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+              <div className="aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src={asset('assets/photos/hero-stratosphere.png')}
+                  alt={t(homeContent.hero.photoCaption)}
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <ul className="divide-y divide-slate-200">
-                {homeContent.hero.panelItems.map((item) => (
-                  <li key={item.code} className="py-4 first:pt-4 last:pb-0">
-                    <p className="font-[var(--font-heading)] text-sm font-bold text-[#182649]">
-                      {item.code}
-                    </p>
-                    <p className="mt-1 text-sm text-slate-600">{t(item.label)}</p>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 border-t border-slate-200 pt-4">
-                <Link
-                  to="/projetos"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#265399] hover:text-[#182649]"
-                >
-                  {lang === 'pt' ? 'Abrir catálogo técnico' : 'Open technical catalog'}
-                  <ArrowUpRight className="h-4 w-4" />
+              <figcaption className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-500">
+                <span className="font-medium text-[#182649]">{t(homeContent.hero.photoCaption)}</span>
+                <Link to="/projetos/galapagos" className="font-semibold text-[#265399] hover:text-[#182649]">
+                  GALAPAGOS →
                 </Link>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -131,35 +117,45 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {featured.map((project) => (
-              <button
+              <Link
                 key={project.id}
-                type="button"
-                onClick={() => setSelectedProject(project)}
-                className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-6 text-left transition-colors hover:border-[#265399]"
+                to={`/projetos/${project.id}`}
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <StatusBadge status={project.status} />
-                    <ScopeBadge scope={project.scope} />
+                {project.image && (
+                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
+                    <img
+                      src={asset(project.image)}
+                      alt={project.name}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
                   </div>
-                  <span className="text-xs font-medium text-slate-500">{project.year}</span>
+                )}
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <StatusBadge status={project.status} />
+                      <ScopeBadge scope={project.scope} />
+                    </div>
+                    <span className="text-xs font-medium text-slate-500">{project.year}</span>
+                  </div>
+                  <h3 className="mt-4 text-xl font-bold text-[#182649] group-hover:text-[#265399]">
+                    {project.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#265399]">
+                    {t(project.domain)}
+                  </p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                    {t(project.tagline)}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-sm font-medium text-[#182649]">
+                    <span>{lang === 'pt' ? 'Abrir página do projeto' : 'Open project page'}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#265399]" />
+                  </div>
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-[#182649] group-hover:text-[#265399]">
-                  {project.name}
-                </h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#265399]">
-                  {t(project.domain)}
-                </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                  {t(project.tagline)}
-                </p>
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-sm font-medium text-[#182649]">
-                  <span>{lang === 'pt' ? 'Ver detalhes técnicos' : 'View technical details'}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#265399]" />
-                </div>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -225,7 +221,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Credibility — ONCE, no duplicates */}
+      {/* Credibility */}
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -284,33 +280,38 @@ export function HomePage() {
             </p>
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {partnersData.map((partner) => (
-                <div
+                <a
                   key={partner.id}
-                  className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-5 text-center"
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-5 text-center transition-colors hover:border-[#265399] hover:bg-[#F8FAFC]"
                 >
+                  <ExternalLink
+                    className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-slate-300 transition-colors group-hover:text-[#265399]"
+                    aria-hidden="true"
+                  />
                   {partner.logo ? (
                     <img
-                      src={partner.logo}
+                      src={asset(partner.logo)}
                       alt={partner.name}
                       className="h-12 w-auto object-contain"
                     />
                   ) : (
-                    <span className="font-[var(--font-heading)] text-base font-bold text-[#182649]">
+                    <span className="font-[var(--font-heading)] text-base font-bold text-[#182649] group-hover:text-[#265399]">
                       {partner.name}
                     </span>
                   )}
                   <span className="mt-2 text-xs text-slate-500">{t(partner.role)}</span>
-                </div>
+                </a>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {/* Where to find us */}
+      <LocationMap compact />
     </div>
   );
 }

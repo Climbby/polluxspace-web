@@ -153,7 +153,7 @@ export const documentsData: DocumentItem[] = [
       pt: 'Documento fundacional oficial da Associação Pollux – Tecnologias Espaciais.',
       en: 'Official founding statutes of Associação Pollux – Tecnologias Espaciais.',
     },
-    href: '/docs/Estatutos.pdf',
+    href: 'docs/Estatutos.pdf',
     updated: '2025-03',
   },
   {
@@ -164,7 +164,7 @@ export const documentsData: DocumentItem[] = [
       pt: 'Proposta de atualização estatutária publicada em junho de 2025.',
       en: 'Updated statutes draft published in June 2025.',
     },
-    href: '/docs/2025_NEW-STATUS_V0.1.pdf',
+    href: 'docs/2025_NEW-STATUS_V0.1.pdf',
     updated: '2025-06',
   },
   {
@@ -175,7 +175,7 @@ export const documentsData: DocumentItem[] = [
       pt: 'Normas de funcionamento interno, direitos e deveres de membros e órgãos sociais.',
       en: 'Internal rules, member rights and duties, and governing-body procedures.',
     },
-    href: '/docs/2024_POLLUX_REGULAMENTO-INTERNO_V3-0.pdf',
+    href: 'docs/2024_POLLUX_REGULAMENTO-INTERNO_V3-0.pdf',
     updated: '2025-03',
   },
   {
@@ -186,7 +186,7 @@ export const documentsData: DocumentItem[] = [
       pt: 'Compromisso de qualidade, rigor documental e melhoria contínua da Pollux Space.',
       en: 'Pollux Space’s commitment to quality, documentation rigor, and continuous improvement.',
     },
-    href: '/docs/2023-Quality-Policy.pdf',
+    href: 'docs/2023-Quality-Policy.pdf',
     updated: '2023',
   },
 ];

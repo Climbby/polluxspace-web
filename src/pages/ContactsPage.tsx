@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Briefcase, Github, Instagram, Linkedin, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 import { siteMeta } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
+import { LocationMap } from '../components/LocationMap';
 
 export function ContactsPage() {
   const { lang, t } = useLanguage();
@@ -124,7 +125,7 @@ export function ContactsPage() {
                 <a
                   href={siteMeta.socials.instagram}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#265399] hover:text-[#182649]"
                 >
                   <Instagram className="h-3.5 w-3.5" />
@@ -133,7 +134,7 @@ export function ContactsPage() {
                 <a
                   href={siteMeta.socials.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#265399] hover:text-[#182649]"
                 >
                   <Linkedin className="h-3.5 w-3.5" />
@@ -142,7 +143,7 @@ export function ContactsPage() {
                 <a
                   href={siteMeta.socials.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#265399] hover:text-[#182649]"
                 >
                   <Github className="h-3.5 w-3.5" />
@@ -287,6 +288,9 @@ export function ContactsPage() {
           </div>
         </div>
       </section>
+
+      {/* Embedded Map */}
+      <LocationMap />
     </div>
   );
 }

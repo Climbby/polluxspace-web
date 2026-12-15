@@ -97,19 +97,19 @@ export const newslettersData: NewsletterItem[] = [
     id: 'nl-2425-2',
     label: { pt: 'Newsletter 2024/2025 · 2.º Semestre', en: 'Newsletter 2024/2025 · 2nd Semester' },
     period: '2025-07',
-    href: '/docs/Newsletter-2425-2sem.pdf',
+    href: 'docs/Newsletter-2425-2sem.pdf',
   },
   {
     id: 'nl-2425-1',
     label: { pt: 'Newsletter 2024/2025 · 1.º Semestre', en: 'Newsletter 2024/2025 · 1st Semester' },
     period: '2025-03',
-    href: '/docs/Newsletter-2425-1sem.pdf',
+    href: 'docs/Newsletter-2425-1sem.pdf',
   },
   {
     id: 'nl-2324',
     label: { pt: 'Newsletter 2023/2024', en: 'Newsletter 2023/2024' },
     period: '2024',
-    href: '/docs/Newsletter-2324.pdf',
+    href: 'docs/Newsletter-2324.pdf',
   },
 ];
 

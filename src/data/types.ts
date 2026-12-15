@@ -25,6 +25,7 @@ export interface ProjectItem {
   standards?: string;
   milestone?: Localized;
   githubUrl?: string;
+  image?: string;
 }
 
 export interface ServiceItem {

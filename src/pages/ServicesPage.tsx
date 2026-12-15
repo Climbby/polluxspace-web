@@ -4,6 +4,7 @@ import { servicesData, servicesPageContent } from '../data/services';
 import { testimonialsData } from '../data/credibility';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/SectionHeader';
+import { asset } from '../lib/assets';
 
 const iconMap = {
   balloon: Cloud,
@@ -20,24 +21,43 @@ export function ServicesPage() {
     <div>
       {/* Header */}
       <section className="border-b border-slate-200 bg-white py-14 md:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#265399]">
-            {t(servicesPageContent.eyebrow)}
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#182649] sm:text-4xl">
-            {t(servicesPageContent.title)}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-            {t(servicesPageContent.description)}
-          </p>
-          <div className="mt-7">
-            <Link
-              to="/contactos?tipo=comercial"
-              className="inline-flex items-center gap-2 rounded-md bg-[#265399] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D427C]"
-            >
-              {t(servicesPageContent.ctaButton)}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
+          <div className="lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#265399]">
+              {t(servicesPageContent.eyebrow)}
+            </p>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#182649] sm:text-4xl">
+              {t(servicesPageContent.title)}
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+              {t(servicesPageContent.description)}
+            </p>
+            <div className="mt-7">
+              <Link
+                to="/contactos?tipo=comercial"
+                className="inline-flex items-center gap-2 rounded-md bg-[#265399] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D427C]"
+              >
+                {t(servicesPageContent.ctaButton)}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+              <div className="aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src={asset('assets/photos/electronics-pcb.png')}
+                  alt={lang === 'pt' ? 'Eletrónica e engenharia espacial' : 'Space electronics & engineering'}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-500">
+                {lang === 'pt'
+                  ? 'Desenvolvimento de hardware, PCBs e ensaios segundo normas ECSS'
+                  : 'Hardware design, PCBs & testing aligned with ECSS standards'}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

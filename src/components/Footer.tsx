@@ -1,24 +1,28 @@
 import { Link } from 'react-router-dom';
 import { Github, Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
-import { footerContent, navItems, siteMeta } from '../data/site';
+import { footerContent, footerNavLinks, siteMeta } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
+import { asset } from '../lib/assets';
 
 export function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
+  const firstCol = footerNavLinks.slice(0, 5);
+  const secondCol = footerNavLinks.slice(5);
+
   return (
     <footer className="border-t border-slate-200 bg-[#182649] text-slate-200">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <div className="inline-flex items-center gap-2.5 rounded-md bg-white px-3 py-1.5">
+          <div className="md:col-span-4">
+            <Link to="/" className="inline-flex items-center" aria-label="Pollux Space">
               <img
-                src="/assets/pollux-logo.png"
+                src={asset('assets/pollux-logo-white.png')}
                 alt="Pollux Space"
                 className="h-7 w-auto object-contain"
               />
-            </div>
+            </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {t(footerContent.tagline)}
             </p>
@@ -26,7 +30,7 @@ export function Footer() {
               <a
                 href={siteMeta.socials.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-600 text-slate-200 transition-colors hover:border-[#BEE1ED] hover:text-white"
                 aria-label="Instagram"
               >
@@ -35,7 +39,7 @@ export function Footer() {
               <a
                 href={siteMeta.socials.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-600 text-slate-200 transition-colors hover:border-[#BEE1ED] hover:text-white"
                 aria-label="LinkedIn"
               >
@@ -44,7 +48,7 @@ export function Footer() {
               <a
                 href={siteMeta.socials.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-600 text-slate-200 transition-colors hover:border-[#BEE1ED] hover:text-white"
                 aria-label="GitHub"
               >
@@ -53,12 +57,30 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#BEE1ED]">
               {t(footerContent.columns.navigation)}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {navItems.map((item) => (
+            <ul className="mt-4 space-y-2 text-sm">
+              {firstCol.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="text-slate-300 transition-colors hover:text-white"
+                  >
+                    {t(item.label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#BEE1ED]">
+              {t(footerContent.columns.explore)}
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm">
+              {secondCol.map((item) => (
                 <li key={item.path}>
                   <Link
                     to={item.path}
@@ -83,24 +105,15 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#BEE1ED]" />
                 <div className="flex flex-col gap-1">
-                  <a
-                    href={`mailto:${siteMeta.emails.general}`}
-                    className="hover:text-white"
-                  >
+                  <a href={`mailto:${siteMeta.emails.general}`} className="hover:text-white">
                     <span className="text-slate-400">{t(footerContent.generalEmailLabel)}: </span>
                     {siteMeta.emails.general}
                   </a>
-                  <a
-                    href={`mailto:${siteMeta.emails.commercial}`}
-                    className="hover:text-white"
-                  >
+                  <a href={`mailto:${siteMeta.emails.commercial}`} className="hover:text-white">
                     <span className="text-slate-400">{t(footerContent.commercialEmailLabel)}: </span>
                     {siteMeta.emails.commercial}
                   </a>
-                  <a
-                    href={`mailto:${siteMeta.emails.recruitment}`}
-                    className="hover:text-white"
-                  >
+                  <a href={`mailto:${siteMeta.emails.recruitment}`} className="hover:text-white">
                     <span className="text-slate-400">{t(footerContent.recruitmentEmailLabel)}: </span>
                     {siteMeta.emails.recruitment}
                   </a>
