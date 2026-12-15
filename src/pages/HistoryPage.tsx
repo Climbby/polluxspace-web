@@ -4,7 +4,6 @@ import { aboutContent, timelineData } from '../data/about';
 import { homeContent } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/SectionHeader';
-import { asset } from '../lib/assets';
 
 export function HistoryPage() {
   const { lang, t } = useLanguage();
@@ -13,8 +12,8 @@ export function HistoryPage() {
     <div>
       {/* Header */}
       <section className="border-b border-slate-200 bg-white py-14 md:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
-          <div className="lg:col-span-7">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#265399]">
               {t(aboutContent.eyebrow)}
             </p>
@@ -39,23 +38,6 @@ export function HistoryPage() {
                 {lang === 'pt' ? 'Ver documentos' : 'View documents'}
               </Link>
             </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={asset('assets/photos/ground-station.png')}
-                  alt={lang === 'pt' ? 'Operações de estação de solo' : 'Ground station operations'}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <figcaption className="border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-500">
-                {lang === 'pt'
-                  ? 'Estação de solo e telemetria · Coimbra'
-                  : 'Ground station & telemetry · Coimbra'}
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>

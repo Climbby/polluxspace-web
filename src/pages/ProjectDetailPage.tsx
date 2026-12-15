@@ -47,8 +47,8 @@ export function ProjectDetailPage() {
             {lang === 'pt' ? 'Voltar a todos os projetos' : 'Back to all projects'}
           </Link>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
+          <div className={`mt-8 ${project.image ? 'grid gap-10 lg:grid-cols-12 lg:items-center' : 'max-w-3xl'}`}>
+            <div className={project.image ? 'lg:col-span-6' : ''}>
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={project.status} />
                 <ScopeBadge scope={project.scope} />
@@ -102,7 +102,7 @@ export function ProjectDetailPage() {
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <img
                       src={asset(project.image)}
-                      alt={project.name}
+                      alt={project.imageAlt ? t(project.imageAlt) : project.name}
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -230,13 +230,15 @@ export function ProjectDetailPage() {
               <Link
                 key={item.id}
                 to={`/projetos/${item.id}`}
-                className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399]"
+                className={`group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399] ${
+                  item.image ? '' : item.status === 'active' ? 'border-t-2 border-t-[#265399]' : 'border-t-2 border-t-[#182649]'
+                }`}
               >
                 {item.image && (
                   <div className="aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
                     <img
                       src={asset(item.image)}
-                      alt={item.name}
+                      alt={item.imageAlt ? t(item.imageAlt) : item.name}
                       className="h-full w-full object-cover"
                     />
                   </div>

@@ -38,7 +38,7 @@ export const partnersData: PartnerItem[] = [
     name: 'JE Portugal',
     role: { pt: 'Movimento Júnior Português', en: 'Portuguese Junior Movement' },
     logo: 'assets/partner-jepa.png',
-    url: 'https://www.jepa.pt/',
+    url: 'https://jeportugal.pt/',
   },
   {
     id: 'ipdj',
@@ -57,24 +57,24 @@ export const partnersData: PartnerItem[] = [
     id: 'efacec',
     name: 'EFACEC',
     role: { pt: 'Cliente Industrial · PALT / HERA', en: 'Industry Client · PALT / HERA' },
-    url: 'https://www.efacec.pt/',
+    url: 'https://www.efacec.com/pt/',
   },
   {
     id: 'magma',
     name: 'Magma Studio',
     role: { pt: 'Parceiro de Formação', en: 'Training Partner' },
-    url: 'https://www.magmastudio.pt/',
+    url: 'https://magmastudio.pt/',
   },
   {
     id: 'mixtronica',
     name: 'Mixtrónica',
     role: { pt: 'Apoio Eletrónica', en: 'Electronics Partner' },
-    url: 'https://www.mixtronica.com/',
+    url: 'https://mixtronica.com/',
   },
   {
     id: 'vitor-baia',
     name: 'Fundação Vítor Baía',
     role: { pt: 'Ação Social', en: 'Social Outreach' },
-    url: 'https://www.fundacaovitorbaia.org/',
+    url: 'https://www.fundacaovitorbaia.com/',
   },
 ];

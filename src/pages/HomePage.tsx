@@ -67,7 +67,7 @@ export function HomePage() {
             <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
-                  src={asset('assets/photos/hero-stratosphere.png')}
+                  src={asset('assets/real/pollux-launch.jpg')}
                   alt={t(homeContent.hero.photoCaption)}
                   className="h-full w-full object-cover"
                 />
@@ -122,13 +122,15 @@ export function HomePage() {
               <Link
                 key={project.id}
                 to={`/projetos/${project.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399]"
+                className={`group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399] ${
+                  project.image ? '' : project.status === 'active' ? 'border-t-2 border-t-[#265399]' : 'border-t-2 border-t-[#182649]'
+                }`}
               >
                 {project.image && (
                   <div className="aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
                     <img
                       src={asset(project.image)}
-                      alt={project.name}
+                      alt={project.imageAlt ? t(project.imageAlt) : project.name}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
@@ -150,6 +152,18 @@ export function HomePage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
                     {t(project.tagline)}
                   </p>
+                  {!project.image && project.stack && project.stack.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {project.stack.slice(0, 4).map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-sm font-medium text-[#182649]">
                     <span>{lang === 'pt' ? 'Abrir página do projeto' : 'Open project page'}</span>
                     <ArrowUpRight className="h-4 w-4 text-[#265399]" />

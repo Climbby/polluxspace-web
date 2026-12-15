@@ -68,15 +68,15 @@ export function TeamPage() {
             <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
-                  src={asset('assets/photos/robotics-mascot.png')}
-                  alt={lang === 'pt' ? 'Laboratório e robótica Pollux Space' : 'Pollux Space robotics lab'}
+                  src={asset('assets/real/pollux-team.jpg')}
+                  alt={lang === 'pt' ? 'Equipa da Pollux Space' : 'Pollux Space team'}
                   className="h-full w-full object-cover"
                 />
               </div>
               <figcaption className="border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-500">
                 {lang === 'pt'
-                  ? 'Laboratório de robótica e prototipagem · Mascote 2.0'
-                  : 'Robotics & prototyping lab · Mascote 2.0'}
+                  ? 'Equipa da Pollux Space · Universidade de Coimbra'
+                  : 'Pollux Space team · University of Coimbra'}
               </figcaption>
             </figure>
           </div>

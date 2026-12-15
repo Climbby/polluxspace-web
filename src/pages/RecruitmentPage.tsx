@@ -5,7 +5,6 @@ import { departmentsData } from '../data/about';
 import { siteMeta } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/SectionHeader';
-import { asset } from '../lib/assets';
 
 export function RecruitmentPage() {
   const { lang, t } = useLanguage();
@@ -15,18 +14,18 @@ export function RecruitmentPage() {
     <div>
       {/* Header */}
       <section className="border-b border-slate-200 bg-white py-14 md:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
-          <div className="lg:col-span-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#265399]">
               {t(recruitmentContent.eyebrow)}
             </p>
             <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#182649] sm:text-4xl">
               {t(recruitmentContent.title)}
             </h1>
-            <p className="mt-3 max-w-xl text-lg font-medium text-[#265399]">
+            <p className="mt-3 max-w-2xl text-lg font-medium text-[#265399]">
               {t(recruitmentContent.subtitle)}
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
               {t(recruitmentContent.intro)}
             </p>
 
@@ -59,23 +58,6 @@ export function RecruitmentPage() {
                 {siteMeta.emails.recruitment}
               </a>
             </p>
-          </div>
-
-          <div className="lg:col-span-6">
-            <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={asset('assets/photos/genspace-outreach.png')}
-                  alt={lang === 'pt' ? 'Estudantes e membros da Pollux Space' : 'Pollux Space students and members'}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <figcaption className="border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-500">
-                {lang === 'pt'
-                  ? 'Aberto a estudantes de qualquer faculdade da Universidade de Coimbra'
-                  : 'Open to students from any faculty at the University of Coimbra'}
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>

@@ -76,12 +76,12 @@ export const footerNavLinks: { path: string; label: Localized }[] = [
 export const homeContent = {
   hero: {
     eyebrow: {
-      pt: 'Júnior Iniciativa · Universidade de Coimbra',
-      en: 'Junior Initiative · University of Coimbra',
+      pt: 'Tecnologias do Espaço · Universidade de Coimbra',
+      en: 'Space Technologies · University of Coimbra',
     },
     title: {
-      pt: 'Tecnologias do Espaço',
-      en: 'Space Technologies',
+      pt: 'Pollux Space',
+      en: 'Pollux Space',
     },
     subtitle: {
       pt: 'Um espaço para crescer',

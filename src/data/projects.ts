@@ -4,7 +4,6 @@ export const projectsData: ProjectItem[] = [
   // === CURRENT / ACTIVE PROJECTS ===
   {
     id: 'galapagos',
-    image: 'assets/photos/hero-stratosphere.png',
     name: 'GALAPAGOS',
     status: 'active',
     scope: 'internal',
@@ -40,7 +39,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'mascote-2',
-    image: 'assets/photos/robotics-mascot.png',
     name: 'Mascote 2.0',
     status: 'active',
     scope: 'internal',
@@ -75,7 +73,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'eggtoss',
-    image: 'assets/photos/genspace-outreach.png',
     name: 'EGGTOSS',
     status: 'active',
     scope: 'internal',
@@ -103,7 +100,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'microaltitude',
-    image: 'assets/photos/hero-stratosphere.png',
     name: 'MICROALTITUDE',
     status: 'active',
     scope: 'internal',
@@ -131,7 +127,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'rxlora',
-    image: 'assets/photos/ground-station.png',
     name: 'RXLORA',
     status: 'active',
     scope: 'internal',
@@ -159,7 +154,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'ucccb',
-    image: 'assets/photos/genspace-outreach.png',
     name: 'UCCCB',
     status: 'active',
     scope: 'internal',
@@ -187,7 +181,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'cassiopeia',
-    image: 'assets/photos/hero-stratosphere.png',
     name: 'CASSIOPEIA',
     status: 'paused',
     scope: 'internal',
@@ -220,7 +213,11 @@ export const projectsData: ProjectItem[] = [
   // === FINISHED / FLAGSHIP PROJECTS ===
   {
     id: 'geminus',
-    image: 'assets/photos/hero-stratosphere.png',
+    image: 'assets/real/geminus-trajectory.png',
+    imageAlt: {
+      pt: 'Trajetória e perfil de voo do balão estratosférico Geminus',
+      en: 'Flight trajectory and profile of the Geminus stratospheric balloon',
+    },
     name: 'Geminus',
     status: 'finished',
     scope: 'internal',
@@ -257,7 +254,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'palt',
-    image: 'assets/photos/electronics-pcb.png',
     name: 'PALT',
     codeName: 'EFACEC · Missão HERA',
     status: 'finished',
@@ -291,7 +287,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'antaeus',
-    image: 'assets/photos/electronics-pcb.png',
     name: 'ANTAEUS',
     codeName: 'LIP · i-Astro',
     status: 'finished',
@@ -324,7 +319,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'camo',
-    image: 'assets/photos/electronics-pcb.png',
     name: 'CAMO',
     codeName: 'Modular Aerospace Communication',
     status: 'finished',
@@ -354,7 +348,11 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'thestias',
-    image: 'assets/photos/hero-stratosphere.png',
+    image: 'assets/real/thestias-prep.jpg',
+    imageAlt: {
+      pt: 'Preparação do balão estratosférico Thestias',
+      en: 'Preparation of the Thestias stratospheric balloon',
+    },
     name: 'Thestias',
     status: 'finished',
     scope: 'internal',
@@ -390,7 +388,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'artie',
-    image: 'assets/photos/electronics-pcb.png',
     name: 'Artie',
     status: 'finished',
     scope: 'internal',
@@ -419,7 +416,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'detach',
-    image: 'assets/photos/electronics-pcb.png',
     name: 'DETACH',
     status: 'finished',
     scope: 'internal',
@@ -447,7 +443,6 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'oncontrol',
-    image: 'assets/photos/electronics-pcb.png',
     name: 'ONCONTROL',
     status: 'finished',
     scope: 'internal',

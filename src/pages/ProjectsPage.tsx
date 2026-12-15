@@ -95,13 +95,15 @@ export function ProjectsPage() {
               <Link
                 key={project.id}
                 to={`/projetos/${project.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399]"
+                className={`group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399] ${
+                  project.image ? '' : project.status === 'active' ? 'border-t-2 border-t-[#265399]' : 'border-t-2 border-t-[#182649]'
+                }`}
               >
                 {project.image && (
                   <div className="aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
                     <img
                       src={asset(project.image)}
-                      alt={project.name}
+                      alt={project.imageAlt ? t(project.imageAlt) : project.name}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -126,6 +128,19 @@ export function ProjectsPage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
                     {t(project.tagline)}
                   </p>
+
+                  {!project.image && project.stack && project.stack.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {project.stack.slice(0, 3).map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#182649]">
