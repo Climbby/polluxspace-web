@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pollux-navy: #182649;
+  --color-pollux-navy-dark: #101A33;
+  --color-pollux-blue: #265399;
+  --color-pollux-blue-hover: #1D427C;
+  --color-pollux-sky: #BEE1ED;
+  --color-pollux-sky-soft: #EDF5FA;
+  --color-pollux-sky-border: #C8E0EC;
+  --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: #0F172A;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+}
