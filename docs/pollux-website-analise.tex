@@ -1,0 +1,378 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Encoding, Language & Fonts ---
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Segoe UI}[
+  UprightFont    = *,
+  BoldFont       = * Bold,
+  ItalicFont     = * Italic,
+  BoldItalicFont = * Bold Italic
+]
+\setsansfont{Segoe UI}[
+  UprightFont    = *,
+  BoldFont       = * Bold,
+  ItalicFont     = * Italic,
+  BoldItalicFont = * Bold Italic
+]
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage[portuguese]{babel}
+
+% --- Layout & Geometry ---
+\usepackage[
+  a4paper,
+  top=16mm,
+  bottom=16mm,
+  left=16mm,
+  right=16mm,
+  headheight=14pt,
+  footskip=9mm
+]{geometry}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{needspace}
+\usepackage{hyperref}
+
+% --- Pollux Space Brand Palette ---
+\definecolor{polluxNavy}{HTML}{182649}
+\definecolor{polluxBlue}{HTML}{265399}
+\definecolor{polluxSky}{HTML}{EDF5FA}
+\definecolor{polluxIce}{HTML}{BEE1ED}
+\definecolor{polluxSlate}{HTML}{475569}
+\definecolor{polluxMuted}{HTML}{64748B}
+\definecolor{polluxBorder}{HTML}{CBD5E1}
+\definecolor{polluxSoft}{HTML}{F8FAFC}
+\definecolor{polluxGreen}{HTML}{61CE70}
+\definecolor{polluxCyan}{HTML}{6EC1E4}
+\definecolor{polluxWarnBg}{HTML}{FEF2F2}
+\definecolor{polluxWarn}{HTML}{B91C1C}
+\definecolor{polluxOkBg}{HTML}{F0FDF4}
+\definecolor{polluxOk}{HTML}{15803D}
+
+% --- Hyperref ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=polluxBlue,
+  urlcolor=polluxBlue,
+  citecolor=polluxBlue,
+  pdftitle={Análise e Proposta de Evolução — Website Pollux Space},
+  pdfauthor={Pollux Space · Projetos e COM-MKT},
+  pdfsubject={Documento de apoio à reunião de alinhamento do website}
+}
+
+% --- Typography & Spacing ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\color{polluxNavy}
+
+% --- Running Header / Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{polluxBorder}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{polluxMuted}Pollux Space \textperiodcentered\ Análise e Proposta de Evolução do Website}
+\fancyfoot[R]{\footnotesize\color{polluxMuted}Página \thepage}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{polluxBorder}\leaders\hrule height \footrulewidth\hfill}}
+  \fancyfoot[L]{\footnotesize\color{polluxMuted}Pollux Space \textperiodcentered\ Documento de apoio à reunião (Tiago Marques \& Maria Silva · COM-MKT)}
+  \fancyfoot[R]{\footnotesize\color{polluxMuted}Página \thepage}
+}
+
+% --- Section Headings ---
+\titleformat{\section}
+  {\large\bfseries\color{polluxNavy}}
+  {\color{polluxBlue}\thesection.}{0.55em}{}
+  [\vspace{1.5pt}{\color{polluxIce}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{polluxBlue}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+% --- Custom Helper Commands ---
+\newcommand{\swatch}[1]{%
+  \raisebox{-0.18ex}{\fcolorbox{polluxBorder}{#1}{\rule{0pt}{0.68em}\rule{0.68em}{0pt}}}%
+}
+
+\newcommand{\pill}[2]{%
+  \colorbox{#1}{\strut\hspace{4pt}\scriptsize\bfseries #2\hspace{4pt}}%
+}
+
+\newcommand{\callout}[3]{%
+  \vspace{4pt}%
+  \begingroup
+  \setlength{\tabcolsep}{0pt}%
+  \setlength{\fboxsep}{9pt}%
+  \noindent\begin{tabular}{@{}!{\color{#1}\vrule width 3pt}l@{}}
+    \colorbox{#2}{%
+      \begin{minipage}{\dimexpr\textwidth-3pt-2\fboxsep\relax}%
+        #3%
+      \end{minipage}%
+    }%
+  \end{tabular}%
+  \endgroup
+  \vspace{4pt}\par
+}
+
+\newcommand{\checkitem}{\raisebox{-0.15ex}{\fcolorbox{polluxBlue}{white}{\rule{0pt}{0.62em}\rule{0.62em}{0pt}}}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% ============================================================
+% HEADER / MASTHEAD
+% ============================================================
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{0.58\textwidth} >{\raggedleft\arraybackslash}X@{}}
+  \raisebox{-0.35\height}{\includegraphics[height=0.98cm]{../public/assets/pollux-logo.png}} &
+  \raisebox{-0.35\height}{\begin{tabular}{r@{}}
+    {\footnotesize\bfseries\color{polluxBlue}DOCUMENTO DE ALINHAMENTO}\\[1pt]
+    {\footnotesize\color{polluxMuted}Dezembro 2026}
+  \end{tabular}}
+\end{tabularx}
+
+\vspace{7pt}
+{\color{polluxNavy}\hrule height 1.8pt}
+\vspace{10pt}
+
+{\LARGE\bfseries\color{polluxNavy} Análise e Proposta de Evolução --- Website Pollux Space}\\[4pt]
+{\normalsize\color{polluxSlate} Documento de apoio à reunião de alinhamento \textperiodcentered\ Projetos \& COM-MKT}
+
+\vspace{7pt}
+\callout{polluxNavy}{polluxSky}{%
+  \small\color{polluxNavy}
+  \textbf{Objetivo desta reunião:} alinhar o propósito do website da Pollux Space, separar o que vale a pena \textbf{manter} daquilo que precisa de ser \textbf{limpo ou reconstruído}, apresentar o protótipo estático já funcional e decidir os próximos passos com COM-MKT (fotografia real, revisão de conteúdos e publicação em \texttt{polluxspace.pt}).
+}
+
+% ============================================================
+% SECTION 1
+% ============================================================
+\section{Propósito do Website da Pollux Space}
+
+O website não deve funcionar apenas como um arquivo institucional: tem de servir claramente os \textbf{três públicos concretos} que visitam a Pollux Space e encaminhar cada um para a ação certa nos primeiros segundos.
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth} L{0.44\textwidth} Y@{}}
+  \toprule
+  \textbf{\color{polluxNavy}Público-alvo} & \textbf{\color{polluxNavy}O que precisa de encontrar} & \textbf{\color{polluxNavy}Ação esperada} \\
+  \midrule
+  \textbf{1. Estudantes / Futuros Trainees}\newline
+  {\footnotesize\color{polluxMuted}Recrutamento} &
+  Perceber em \textbf{10 segundos} o que a Pollux faz de real --- engenharia aeroespacial aplicada, equipas ativas e projetos em curso. &
+  Caminho óbvio para explorar os departamentos e submeter candidatura. \\
+  \addlinespace[4pt]
+  \textbf{2. Empresas, Parceiros e Clientes}\newline
+  {\footnotesize\color{polluxMuted}Credibilidade \& Serviços} &
+  Prova de capacidade técnica concreta (\textit{EFACEC/PALT}, \textit{ANTAEUS}, lançamentos reais) e descrição clara dos serviços prestados. &
+  Contacto comercial direto e confiança para patrocinar ou contratar. \\
+  \addlinespace[4pt]
+  \textbf{3. Escolas, Comunidade e Transparência}\newline
+  {\footnotesize\color{polluxMuted}GenSpace, Ação Social, Documentos} &
+  Palco visível para o \textit{GenSpace}, iniciativas de ação social (\textit{Fundação Vítor Baía}, \textit{Share-a-Toy}), imprensa e documentos oficiais. &
+  Pedido de colaboração escolar, consulta de newsletters e documentos. \\
+  \bottomrule
+\end{tabularx}
+
+% ============================================================
+% SECTION 2
+% ============================================================
+\section{Tipografia e Identidade Visual (O que Manter vs. Limpar)}
+
+O objetivo não é reinventar a marca do zero, mas sim consolidar a identidade visual que a Pollux Space já construiu --- eliminando ruído técnico herdado do tema/editor antigo.
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{0.20\textwidth} L{0.39\textwidth} Y@{}}
+  \toprule
+  \textbf{\color{polluxNavy}Elemento} & \textbf{\color{polluxNavy}Situação no site antigo} & \textbf{\color{polluxNavy}Proposta para o novo website} \\
+  \midrule
+  \textbf{Fontes tipográficas} &
+  Misturava \textbf{4 famílias} (\texttt{Lexend}, \texttt{Montserrat}, \texttt{Montaga} e \texttt{Average Sans}), com uso excessivo do peso \texttt{800}. &
+  Manter \textbf{\texttt{Montserrat}} (títulos) + \textbf{\texttt{Lexend}} (corpo de texto, limpa e legível). Eliminar \texttt{Montaga}, \texttt{Average Sans} e o excesso de peso \texttt{800}. \\
+  \addlinespace[4pt]
+  \textbf{Paleta de cores} &
+  Cores oficiais misturadas com cores \textit{default} do Elementor nunca removidas:\newline
+  \swatch{polluxGreen}~\texttt{\#61CE70} (verde) \quad \swatch{polluxCyan}~\texttt{\#6EC1E4} (ciano). &
+  Manter o \textbf{modo claro} e a paleta real da marca:\newline
+  \swatch{polluxNavy}~\texttt{\#182649} Navy \enspace
+  \swatch{polluxBlue}~\texttt{\#265399} Azul \enspace
+  \swatch{polluxIce}~\texttt{\#BEE1ED} Claro.\newline
+  Remover totalmente \texttt{\#61CE70} e \texttt{\#6EC1E4}. \\
+  \addlinespace[4pt]
+  \textbf{Princípio orientador} &
+  Inconsistência visual entre páginas e componentes. &
+  \textbf{Evoluir sem apagar} a identidade reconhecível construída anteriormente --- mais clareza, contraste e coerência. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+\callout{polluxBlue}{polluxSoft}{%
+  \small\color{polluxSlate}
+  \textbf{\color{polluxNavy}Em síntese:} manter o ADN visual da Pollux (fundo claro, Navy + Azul + Azul claro, \texttt{Montserrat} + \texttt{Lexend}) e remover exclusivamente o ``entulho'' visual que reduzia a consistência e o rigor percebido.
+}
+
+\newpage
+
+% ============================================================
+% SECTION 3
+% ============================================================
+\section{O que o Site Antigo Já Fazia Bem (a Manter)}
+
+Antes de propor alterações, importa reconhecer o que já funcionava bem no website anterior e deve ser preservado na nova versão:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=5pt, topsep=4pt]
+  \item \textbf{Identidade imediata clara:} o slogan \textit{``A space to grow''}, acompanhado de um resumo curto e direto de quem somos, estabelece rapidamente o posicionamento da associação.
+  \item \textbf{Prova social real:} presença do testemunho da \textbf{EFACEC}, logótipos de parceiros institucionais e empresariais e testemunhos de \textit{alumni} --- ativos valiosos para credibilidade.
+  \item \textbf{Detalhe técnico real nas páginas de projetos:} páginas como \textit{Geminus} e \textit{ANTAEUS} demonstram rigor de engenharia e diferenciam claramente a Pollux Space de associações estudantis genéricas.
+  \item \textbf{Bilingue PT / EN e contactos diretos claros:} estrutura em duas línguas e indicação explícita dos contactos gerais, comerciais e da morada no Departamento de Física da Universidade de Coimbra.
+\end{itemize}
+
+% ============================================================
+% SECTION 4
+% ============================================================
+\section{Onde o Site Antigo Falhava e o que Faltava}
+
+A auditoria ao site antigo identificou seis fragilidades concretas que prejudicam tanto o recrutamento como a credibilidade perante parceiros e a visibilidade dos projetos atuais:
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth} L{0.41\textwidth} Y@{}}
+  \toprule
+  \textbf{\color{polluxNavy}Fragilidade identificada} & \textbf{\color{polluxNavy}Evidência no site antigo} & \textbf{\color{polluxNavy}Impacto nos públicos} \\
+  \midrule
+  \textbf{1. Homepage sem botões de ação}\newline
+  {\footnotesize\color{polluxWarn}\textbf{0 CTAs}} &
+  A página inicial não incluía entradas diretas para \textit{Projetos}, \textit{Recrutamento} ou \textit{Parcerias}. &
+  Visitantes perdem o próximo passo logo nos primeiros segundos. \\
+  \addlinespace[4pt]
+  \textbf{2. Projetos escondidos e parados em 2024} &
+  Zero menções aos projetos atuais (\texttt{GALAPAGOS}, \texttt{Mascote 2.0}, \texttt{EGGTOSS}, \texttt{MICROALTITUDE}, \texttt{RXLORA}, \texttt{UCCCB}). O \textit{Geminus} ainda indicava \textit{``lançamento previsto para maio 2024''}. &
+  Transmite a impressão de associação parada ou sem atividade recente. \\
+  \addlinespace[4pt]
+  \textbf{3. \textit{GenSpace} e Ação Social invisíveis} &
+  Ausência completa de destaque na homepage; páginas do ano letivo \textbf{25/26} ainda marcadas com \textit{``Em breve''}. &
+  Esconde frentes com forte impacto escolar, comunitário e mediático. \\
+  \addlinespace[4pt]
+  \textbf{4. Secções em imagem \& blocos duplicados} &
+  \textit{Our Values} e \textit{What we stand for} publicados como imagens sem texto selecionável; carrossel de \textit{alumni} e grelha de parceiros duplicados na homepage. &
+  Prejudica acessibilidade, leitura em telemóvel, SEO e aspeto profissional. \\
+  \addlinespace[4pt]
+  \textbf{5. Navegação confusa e desfasamento PT vs. EN} &
+  \textbf{48 URLs} com \textit{slugs} duplicados; o menu PT omitia \textit{Newsletters}, \textit{Ação Social} e \textit{Imprensa}, existentes apenas em EN. &
+  Experiência inconsistente entre línguas e dificuldade em encontrar informação. \\
+  \addlinespace[4pt]
+  \textbf{6. Números de impacto ausentes ou quebrados} &
+  A página de equipa apresentava contadores a zero (\texttt{0 Departments / 0 Members / 0 Projects}). &
+  Reduz diretamente a credibilidade institucional perante parceiros. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{8pt}
+\callout{polluxWarn}{polluxWarnBg}{%
+  \small\color{polluxNavy}
+  \textbf{\color{polluxWarn}Conclusão do diagnóstico:} os problemas do site antigo não são apenas estéticos --- são problemas de \textbf{arquitetura, atualização de conteúdos e manutenção}. Corrigir só as cores em WordPress/Elementor não resolveria a duplicação de páginas, o desfasamento PT/EN nem a desatualização dos projetos.
+}
+
+\newpage
+
+% ============================================================
+% SECTION 5
+% ============================================================
+\section{Abordagem Proposta \& Pontos para Alinhar na Reunião}
+
+\subsection{Protótipo estático já disponível para demonstração}
+
+Para permitir uma discussão concreta em reunião (em vez de slides abstratos), foi construído um \textbf{protótipo funcional} que já resolve os problemas estruturais identificados:
+
+\vspace{2pt}
+\callout{polluxBlue}{polluxSky}{%
+  \small\color{polluxNavy}
+  \textbf{Link de demonstração:} \url{https://climbby.github.io/polluxspace-web/}\\[2pt]
+  \footnotesize\color{polluxSlate}
+  Site estático, rápido e leve --- pronto para alojamento definitivo em Vercel / GitHub Pages com ligação ao domínio \texttt{polluxspace.pt}.
+}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=4pt]
+  \item \textbf{Estrutura completa e limpa:} \textbf{10 páginas} principais + páginas individuais dedicadas por projeto (\texttt{/projetos/:slug}).
+  \item \textbf{Simetria PT / EN a 100\%:} menus, secções e conteúdos perfeitamente espelhados entre Português e Inglês.
+  \item \textbf{Identidade e integrações atualizadas:} novo logótipo \textbf{\texttt{POLLUX}}, mapa interativo (Google Maps) com a localização na UC e ligação aos formulários oficiais de recrutamento.
+  \item \textbf{Manutenção simples, sem backend/WordPress:} todos os textos, projetos e listas vivem em ficheiros estruturados (\texttt{src/data/}), fáceis de atualizar via repositório sem depender de plugins pesados ou falhas de Elementor.
+\end{itemize}
+
+\subsection{Opções visuais para apresentação dos projetos (decisão COM-MKT)}
+
+Como nem todos os projetos têm ainda fotografia real tratada, há três formas simples de apresentar a grelha de projetos --- todas compatíveis com o protótipo:
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{0.28\textwidth} Y L{0.28\textwidth}@{}}
+  \toprule
+  \textbf{\color{polluxNavy}Opção} & \textbf{\color{polluxNavy}Como funciona} & \textbf{\color{polluxNavy}Requisito de material} \\
+  \midrule
+  \textbf{A. 1 foto real por projeto} &
+  Cada cartão na listagem exibe uma fotografia própria do projeto, reforçando o impacto visual imediato. &
+  Exige recolher e uniformizar fotos reais de todos os projetos ativos. \\
+  \addlinespace[3pt]
+  \textbf{B. Destaque com foto + catálogo compacto} &
+  Os projetos principais surgem em destaque com fotografia; os restantes ficam em lista/grelha compacta. &
+  Bastam 2--4 fotografias fortes já disponíveis para arrancar. \\
+  \addlinespace[3pt]
+  \textbf{C. Grelha tipográfica + fotos no detalhe} &
+  Listagem uniforme e editorial (sem risco de fotos díspares); as fotografias aparecem dentro de cada \texttt{/projetos/:slug}. &
+  Permite lançar imediatamente e ir adicionando fotos projeto a projeto. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Decisões rápidas para sair desta reunião}
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{0.05\textwidth} L{0.31\textwidth} Y@{}}
+  \toprule
+  & \textbf{\color{polluxNavy}Tema} & \textbf{\color{polluxNavy}Decisão / Ação necessária} \\
+  \midrule
+  \checkitem & \textbf{Fotografias reais} &
+  Definir recolha de fotos por projeto e por equipa/departamento e escolher a \textbf{Opção A, B ou C} para a grelha de projetos. \\
+  \addlinespace[4pt]
+  \checkitem & \textbf{Validação de conteúdos} &
+  Rever textos finais (PT/EN), lista atualizada de \textbf{equipa/departamentos}, números de impacto e logótipos de \textbf{parceiros} ativos. \\
+  \addlinespace[4pt]
+  \checkitem & \textbf{Alojamento \& domínio} &
+  Definir a plataforma definitiva (\textbf{Vercel} ou \textbf{GitHub Pages}) e planear a ligação DNS ao domínio \texttt{polluxspace.pt}. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{14pt}
+\begin{center}
+  \begin{minipage}{0.92\textwidth}
+    \centering
+    {\color{polluxIce}\hrule height 1pt}
+    \vspace{6pt}
+    {\footnotesize\color{polluxSlate}
+      \textbf{\color{polluxNavy}Próximo passo após o alinhamento:} integrar as fotos e validações de COM-MKT em \texttt{src/data/}, fechar a revisão PT/EN e apontar \texttt{polluxspace.pt} para a nova versão.
+    }
+  \end{minipage}
+\end{center}
+
+\end{document}
