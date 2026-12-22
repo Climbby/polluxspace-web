@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link, NavLink } from './links';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { navStructure } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
@@ -23,8 +24,18 @@ export function Navbar() {
         setOpenDropdown(null);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+        setMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const isGroupActive = (children?: { path: string }[]) =>
@@ -38,17 +49,19 @@ export function Navbar() {
       >
         <Link
           to="/"
-          className="flex shrink-0 items-center focus:outline-none"
+          className="flex shrink-0 items-center"
           aria-label="Pollux Space"
         >
           <img
-            src={asset('assets/pollux-logo.png')}
+            src={asset('assets/logo.png')}
             alt="Pollux Space"
+            width={465}
+            height={84}
             className="h-6 w-auto object-contain sm:h-7"
           />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label={lang === 'pt' ? 'Principal' : 'Primary'}>
           {navStructure.map((item) => {
             if (item.children) {
               const active = isGroupActive(item.children);
@@ -57,12 +70,17 @@ export function Navbar() {
                 <div
                   key={item.id}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(item.id)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+                  // Mouse only: a tap would open it here and close it again in onClick.
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setOpenDropdown(item.id)}
+                  onPointerLeave={(e) => e.pointerType === 'mouse' && setOpenDropdown(null)}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenDropdown(isOpen ? null : item.id)}
+                    onClick={(e) => {
+                      // Hovering already opened it, so a mouse click must not close it.
+                      const mouse = (e.nativeEvent as PointerEvent).pointerType === 'mouse';
+                      setOpenDropdown(isOpen && !mouse ? null : item.id);
+                    }}
                     aria-expanded={isOpen}
                     className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                       active || isOpen
@@ -124,7 +142,7 @@ export function Navbar() {
           <div
             className="flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold"
             role="group"
-            aria-label="Language switcher"
+            aria-label={lang === 'pt' ? 'Idioma' : 'Language'}
           >
             <button
               type="button"
@@ -156,7 +174,11 @@ export function Navbar() {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             className="inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-[#182649] hover:bg-slate-50 lg:hidden"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={
+              lang === 'pt'
+                ? menuOpen ? 'Fechar menu' : 'Abrir menu'
+                : menuOpen ? 'Close menu' : 'Open menu'
+            }
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -165,7 +187,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
           <nav
             className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6"
             aria-label="Mobile"
@@ -174,7 +196,7 @@ export function Navbar() {
               if (item.children) {
                 return (
                   <div key={item.id} className="py-1">
-                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                       {t(item.label)}
                     </p>
                     <div className="flex flex-col gap-0.5">

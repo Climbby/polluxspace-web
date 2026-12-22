@@ -75,7 +75,7 @@ export function RecruitmentPage() {
                 key={dept.id}
                 className="rounded-lg border border-slate-200 bg-white p-6"
               >
-                <span className="inline-flex rounded border border-[#C8E0EC] bg-[#EDF5FA] px-2 py-0.5 font-[var(--font-heading)] text-xs font-bold text-[#182649]">
+                <span className="inline-flex rounded border border-[#C8E0EC] bg-[#EDF5FA] px-2 py-0.5 font-heading text-xs font-bold text-[#182649]">
                   {dept.short}
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-[#182649]">{t(dept.name)}</h3>
@@ -101,7 +101,7 @@ export function RecruitmentPage() {
                 key={idx}
                 className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-6"
               >
-                <span className="font-[var(--font-heading)] text-xs font-bold text-[#265399]">
+                <span className="font-heading text-xs font-bold text-[#265399]">
                   0{idx + 1}
                 </span>
                 <h3 className="mt-2 text-base font-bold text-[#182649]">{t(item.title)}</h3>

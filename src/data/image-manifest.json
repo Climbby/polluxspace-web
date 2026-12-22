@@ -1,0 +1,42 @@
+{
+  "assets/real/geminus-trajectory.png": {
+    "width": 996,
+    "height": 596,
+    "widths": [
+      480,
+      800,
+      996
+    ],
+    "hash": "82fd199de28a"
+  },
+  "assets/real/pollux-launch.jpg": {
+    "width": 1196,
+    "height": 670,
+    "widths": [
+      480,
+      800,
+      1196
+    ],
+    "hash": "96f251dc7fad"
+  },
+  "assets/real/pollux-team.jpg": {
+    "width": 1196,
+    "height": 796,
+    "widths": [
+      480,
+      800,
+      1196
+    ],
+    "hash": "aef3618dc25e"
+  },
+  "assets/real/thestias-prep.jpg": {
+    "width": 1196,
+    "height": 896,
+    "widths": [
+      480,
+      800,
+      1196
+    ],
+    "hash": "d2d7aaa6c885"
+  }
+}

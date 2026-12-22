@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/links';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { aboutContent, departmentsData } from '../data/about';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/SectionHeader';
-import { asset } from '../lib/assets';
+import { Photo } from '../components/Photo';
 
 export function TeamPage() {
   const { lang, t } = useLanguage();
@@ -67,9 +67,11 @@ export function TeamPage() {
           <div className="lg:col-span-6">
             <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
               <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={asset('assets/real/pollux-team.jpg')}
+                <Photo
+                  src="assets/real/pollux-team.jpg"
                   alt={lang === 'pt' ? 'Equipa da Pollux Space' : 'Pollux Space team'}
+                  sizes="(min-width: 1152px) 528px, (min-width: 1024px) 46vw, 92vw"
+                  priority
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -96,7 +98,7 @@ export function TeamPage() {
                 key={dept.id}
                 className="flex flex-col rounded-lg border border-slate-200 bg-white p-6"
               >
-                <span className="inline-flex w-fit items-center rounded border border-[#C8E0EC] bg-[#EDF5FA] px-2 py-0.5 font-[var(--font-heading)] text-xs font-bold text-[#182649]">
+                <span className="inline-flex w-fit items-center rounded border border-[#C8E0EC] bg-[#EDF5FA] px-2 py-0.5 font-heading text-xs font-bold text-[#182649]">
                   {dept.short}
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-[#182649]">{t(dept.name)}</h3>

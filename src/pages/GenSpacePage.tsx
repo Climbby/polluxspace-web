@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/links';
 import { ArrowRight, Award, Calendar } from 'lucide-react';
 import { genspaceContent } from '../data/genspace';
 import { useLanguage } from '../context/LanguageContext';
@@ -82,7 +82,7 @@ export function GenSpacePage() {
                     key={reward.count}
                     className="flex items-center gap-3 rounded-md border border-slate-700 bg-[#101A33] px-4 py-3"
                   >
-                    <span className="font-[var(--font-heading)] text-lg font-extrabold text-[#BEE1ED]">
+                    <span className="font-heading text-lg font-extrabold text-[#BEE1ED]">
                       {reward.count}
                     </span>
                     <span className="text-xs text-slate-200">{t(reward.label)}</span>

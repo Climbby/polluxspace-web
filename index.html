@@ -1,20 +1,24 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt-PT">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pollux Space — Tecnologias do Espaço</title>
-    <meta
-      name="description"
-      content="Pollux Space é a Júnior Iniciativa de Tecnologias do Espaço da Universidade de Coimbra. Balões estratosféricos, eletrónica espacial, serviços de engenharia e formação."
-    />
-    <link rel="icon" type="image/png" href="./assets/pollux-favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- scripts/prerender.mjs writes each page's title, description, canonical and preview tags here. -->
+    <!--seo-start-->
+    <title>Pollux Space</title>
+    <meta name="description" content="" />
+    <!--seo-end-->
+    <meta name="theme-color" content="#182649" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/lexend-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/montserrat-latin.woff2" />
+    <script>
+      // Links from before Dec 2026 looked like /#/projetos. Send them to /projetos/.
+      if (location.hash.indexOf('#/') === 0) {
+        location.replace('%BASE_URL%' + location.hash.slice(2).replace(/^([^?]*[^/?])(\?|$)/, '$1/$2'));
+      }
+    </script>
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-[#BEE1ED] selection:text-[#182649]">
     <div id="root"></div>

@@ -28,12 +28,23 @@ All copy, projects, services, GenSpace editions, testimonials, partners, press i
 - `src/data/recruitment.ts` — recruitment intro, trainings, FAQ
 - `src/data/credibility.ts` — client & alumni testimonials, partners list
 
-PDF documents and genuine recovered brand assets live in `public/docs/` and `public/assets/`.
+PDF documents live in `public/docs/` and site images in `public/assets/`; full-size originals of the logo are in `docs/brand/`.
+
+**Photos:** drop a `.jpg` or `.png` in `public/assets/real/` and use its path in the data files. The build makes the small WebP copies by itself (`scripts/images.mjs`). For charts and maps add `imageFit: 'contain'` so labels are not cut.
 
 ## Deployment
 
-### Vercel (recommended)
-Import this repository in Vercel with default Vite settings (`npm run build`, output `dist`). `vercel.json` handles SPA route rewrites for `/sobre`, `/projetos`, `/servicos`, `/genspace`, `/recrutamento`, and `/contactos`.
+`npm run build` writes one HTML file per page to `dist/`, already filled in with its text, title, description and link preview, plus `404.html` and `sitemap.xml` (`scripts/prerender.mjs`). Titles and descriptions live in `src/lib/seo.ts`; new projects get their page and sitemap line by themselves.
 
-### GitHub Pages
-For a custom domain (e.g. `polluxspace.pt`), keep `base: '/'` in `vite.config.ts` and add a `404.html` copy of `index.html` in `dist/` if hosting without Vercel. If deploying under a subpath (`/<repo>/`), set `base: '/<repo>/'` in `vite.config.ts`.
+### GitHub Pages (current)
+The default build is for `https://climbby.github.io/polluxspace-web/`. Publish the contents of `dist/` to the `gh-pages` branch. Old `/#/projetos` style links are sent to the new addresses.
+
+### Own domain (e.g. `polluxspace.pt`)
+Build with the folder and address of the new domain, so links and search tags point there:
+
+```bash
+BASE_PATH=/ SITE_URL=https://polluxspace.pt npm run build
+```
+
+### Vercel
+Vercel builds use `/` as the folder by themselves. Set `SITE_URL` to the address people should find on Google.

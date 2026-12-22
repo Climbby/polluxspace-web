@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { Link } from '../components/links';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -12,7 +13,7 @@ import {
 import { projectsData } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
 import { ScopeBadge, StatusBadge } from '../components/StatusBadge';
-import { asset } from '../lib/assets';
+import { Photo } from '../components/Photo';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -21,7 +22,7 @@ export function ProjectDetailPage() {
   const project = projectsData.find((p) => p.id === slug);
 
   if (!project) {
-    return <Navigate to="/projetos" replace />;
+    return <Navigate to="/projetos/" replace />;
   }
 
   // Pick 3 related projects (same status/scope preferred, excluding current)
@@ -100,10 +101,14 @@ export function ProjectDetailPage() {
               <div className="lg:col-span-6">
                 <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
                   <div className="aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={asset(project.image)}
+                    <Photo
+                      src={project.image}
                       alt={project.imageAlt ? t(project.imageAlt) : project.name}
-                      className="h-full w-full object-cover"
+                      sizes="(min-width: 1152px) 528px, (min-width: 1024px) 46vw, 92vw"
+                      priority
+                      className={`h-full w-full ${
+                        project.imageFit === 'contain' ? 'bg-white object-contain' : 'object-cover'
+                      }`}
                     />
                   </div>
                 </div>
@@ -230,19 +235,10 @@ export function ProjectDetailPage() {
               <Link
                 key={item.id}
                 to={`/projetos/${item.id}`}
-                className={`group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#265399] ${
-                  item.image ? '' : item.status === 'active' ? 'border-t-2 border-t-[#265399]' : 'border-t-2 border-t-[#182649]'
+                className={`group flex flex-col overflow-hidden rounded-lg border border-t-2 border-slate-200 bg-white transition-colors hover:border-[#265399] ${
+                  item.status === 'active' ? 'border-t-[#265399]' : 'border-t-[#182649]'
                 }`}
               >
-                {item.image && (
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
-                    <img
-                      src={asset(item.image)}
-                      alt={item.imageAlt ? t(item.imageAlt) : item.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                )}
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-center justify-between gap-2">
                     <StatusBadge status={item.status} />

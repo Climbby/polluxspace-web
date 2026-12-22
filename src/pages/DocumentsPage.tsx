@@ -50,7 +50,7 @@ export function DocumentsPage() {
                       <span className="text-xs font-semibold uppercase tracking-wide text-[#265399]">
                         {t(doc.category)}
                       </span>
-                      <span className="text-xs text-slate-400">· {doc.updated}</span>
+                      <span className="text-xs text-slate-500">· {doc.updated}</span>
                     </div>
                     <h3 className="mt-1 text-base font-bold text-[#182649] group-hover:text-[#265399]">
                       {t(doc.title)}

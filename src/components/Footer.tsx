@@ -1,12 +1,16 @@
-import { Link } from 'react-router-dom';
+import { useSyncExternalStore } from 'react';
+import { Link } from './links';
 import { Github, Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
 import { footerContent, footerNavLinks, siteMeta } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
 import { asset } from '../lib/assets';
 
+const subscribeNever = () => () => {};
+
 export function Footer() {
   const { t } = useLanguage();
-  const year = new Date().getFullYear();
+  // The page is built once and read for months: start with the build year, then use the reader's.
+  const year = useSyncExternalStore(subscribeNever, () => new Date().getFullYear(), () => __BUILD_YEAR__);
 
   const firstCol = footerNavLinks.slice(0, 5);
   const secondCol = footerNavLinks.slice(5);
@@ -18,8 +22,11 @@ export function Footer() {
           <div className="md:col-span-4">
             <Link to="/" className="inline-flex items-center" aria-label="Pollux Space">
               <img
-                src={asset('assets/pollux-logo-white.png')}
+                src={asset('assets/logo-white.png')}
                 alt="Pollux Space"
+                width={465}
+                height={84}
+                loading="lazy"
                 className="h-7 w-auto object-contain"
               />
             </Link>

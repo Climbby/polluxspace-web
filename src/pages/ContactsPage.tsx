@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useLayoutEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Briefcase, Github, Instagram, Linkedin, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 import { siteMeta } from '../data/site';
@@ -8,8 +8,12 @@ import { LocationMap } from '../components/LocationMap';
 export function ContactsPage() {
   const { lang, t } = useLanguage();
   const [searchParams] = useSearchParams();
-  const initialTab = searchParams.get('tipo') === 'comercial' ? 'commercial' : 'general';
-  const [tab, setTab] = useState<'general' | 'commercial'>(initialTab);
+  const [tab, setTab] = useState<'general' | 'commercial'>('general');
+  const wantsCommercial = searchParams.get('tipo') === 'comercial';
+  // After the first render, because the page is built without knowing the `?tipo=`.
+  useLayoutEffect(() => {
+    if (wantsCommercial) setTab('commercial');
+  }, [wantsCommercial]);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -57,7 +61,7 @@ export function ContactsPage() {
       <section className="bg-[#F8FAFC] py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Contact Info Split */}
-          <div className="space-y-5 lg:col-span-5">
+          <div className="min-w-0 space-y-5 lg:col-span-5">
             <div className="rounded-lg border border-slate-200 bg-white p-6">
               <div className="flex items-center gap-2.5 text-[#182649]">
                 <MessageSquare className="h-5 w-5 text-[#265399]" />
@@ -121,7 +125,7 @@ export function ContactsPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
                 <a
                   href={siteMeta.socials.instagram}
                   target="_blank"
@@ -154,11 +158,12 @@ export function ContactsPage() {
           </div>
 
           {/* Static Mailto Form */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex gap-2 rounded-md border border-slate-200 bg-slate-50 p-1">
                 <button
                   type="button"
+                  aria-pressed={tab === 'general'}
                   onClick={() => setTab('general')}
                   className={`flex-1 rounded px-3 py-2 text-sm font-semibold transition-colors ${
                     tab === 'general'
@@ -170,6 +175,7 @@ export function ContactsPage() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={tab === 'commercial'}
                   onClick={() => setTab('commercial')}
                   className={`flex-1 rounded px-3 py-2 text-sm font-semibold transition-colors ${
                     tab === 'commercial'
@@ -192,11 +198,12 @@ export function ContactsPage() {
                     </label>
                     <input
                       id="contact-name"
+                      autoComplete="name"
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#265399] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 sm:text-sm focus:border-[#265399] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -208,11 +215,12 @@ export function ContactsPage() {
                     </label>
                     <input
                       id="contact-email"
+                      autoComplete="email"
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#265399] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 sm:text-sm focus:border-[#265399] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -227,10 +235,11 @@ export function ContactsPage() {
                     </label>
                     <input
                       id="contact-company"
+                      autoComplete="organization"
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#265399] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 sm:text-sm focus:border-[#265399] focus:outline-none"
                     />
                   </div>
                 )}
@@ -248,7 +257,7 @@ export function ContactsPage() {
                     required
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#265399] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 sm:text-sm focus:border-[#265399] focus:outline-none"
                   />
                 </div>
 
@@ -265,7 +274,7 @@ export function ContactsPage() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#265399] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 sm:text-sm focus:border-[#265399] focus:outline-none"
                   />
                 </div>
 

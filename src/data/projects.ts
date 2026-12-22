@@ -214,6 +214,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 'geminus',
     image: 'assets/real/geminus-trajectory.png',
+    imageFit: 'contain',
     imageAlt: {
       pt: 'Trajetória e perfil de voo do balão estratosférico Geminus',
       en: 'Flight trajectory and profile of the Geminus stratospheric balloon',

@@ -87,7 +87,7 @@ export function SocialActionPage() {
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[#265399]">{item.outlet}</span>
-                  <span className="text-slate-400">{item.year}</span>
+                  <span className="text-slate-500">{item.year}</span>
                 </div>
                 <h3 className="mt-2 text-sm font-bold text-[#182649] group-hover:text-[#265399]">
                   {t(item.title)}

@@ -1,15 +1,40 @@
 @import "tailwindcss";
 
+/* Both fonts are variable: one file each covers every weight. Open Font License. */
+@font-face {
+  font-family: "Lexend";
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("./assets/fonts/lexend-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("./assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+
+/* Arial or Roboto stretched to the same width, so text doesn't move when the fonts arrive. */
+@font-face {
+  font-family: "Lexend Fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 108%;
+  ascent-override: 92.6%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  size-adjust: 110%;
+  ascent-override: 88%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --color-pollux-navy: #182649;
-  --color-pollux-navy-dark: #101A33;
-  --color-pollux-blue: #265399;
-  --color-pollux-blue-hover: #1D427C;
-  --color-pollux-sky: #BEE1ED;
-  --color-pollux-sky-soft: #EDF5FA;
-  --color-pollux-sky-border: #C8E0EC;
-  --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-body: "Lexend", system-ui, -apple-system, sans-serif;
+  --font-heading: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
+  --font-body: "Lexend", "Lexend Fallback", system-ui, sans-serif;
 }
 
 @layer base {
@@ -23,5 +48,16 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #265399;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

@@ -27,6 +27,8 @@ export interface ProjectItem {
   githubUrl?: string;
   image?: string;
   imageAlt?: Localized;
+  /** `contain` shows the whole picture: for charts and maps, whose labels must not be cut. */
+  imageFit?: 'cover' | 'contain';
 }
 
 export interface ServiceItem {

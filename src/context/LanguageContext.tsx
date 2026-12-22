@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import type { Lang, Localized } from '../data/types';
 
 interface LanguageContextValue {
@@ -12,18 +12,29 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = 'pollux-lang';
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === 'undefined') return 'pt';
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === 'en' ? 'en' : 'pt';
-  });
+  // Pages are built in Portuguese, so the first render has to be Portuguese too.
+  const [lang, setLangState] = useState<Lang>('pt');
+
+  useLayoutEffect(() => {
+    try {
+      if (window.localStorage.getItem(STORAGE_KEY) === 'en') setLangState('en');
+    } catch {
+      // Storage blocked: the choice lasts for this visit only.
+    }
+  }, []);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
   }, [lang]);
 
-  const setLang = (next: Lang) => setLangState(next);
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // As above.
+    }
+  };
   const t = <T = string>(value: Localized<T>): T => value[lang];
 
   return (

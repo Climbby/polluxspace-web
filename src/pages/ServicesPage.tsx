@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/links';
 import { ArrowRight, BarChart3, CheckCircle2, Cloud, Quote, Radio, Wrench } from 'lucide-react';
 import { servicesData, servicesPageContent } from '../data/services';
 import { testimonialsData } from '../data/credibility';
@@ -87,7 +87,7 @@ export function ServicesPage() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {servicesPageContent.workflowSteps.map((step) => (
               <div key={step.step} className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-6">
-                <span className="font-[var(--font-heading)] text-sm font-bold text-[#265399]">
+                <span className="font-heading text-sm font-bold text-[#265399]">
                   {step.step}
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-[#182649]">{t(step.title)}</h3>
@@ -115,7 +115,7 @@ export function ServicesPage() {
                 “{t(clientTestimonial.quote)}”
               </blockquote>
               <div className="mt-6 border-t border-[#C8E0EC] pt-4">
-                <p className="font-[var(--font-heading)] text-sm font-bold text-[#182649]">
+                <p className="font-heading text-sm font-bold text-[#182649]">
                   {clientTestimonial.author}
                 </p>
                 <p className="text-xs text-slate-600">{t(clientTestimonial.role)}</p>

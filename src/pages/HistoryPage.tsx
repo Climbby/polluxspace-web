@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/links';
 import { ArrowRight, ShieldCheck, Target } from 'lucide-react';
 import { aboutContent, timelineData } from '../data/about';
 import { homeContent } from '../data/site';
@@ -85,7 +85,7 @@ export function HistoryPage() {
                 className="grid gap-3 p-6 sm:grid-cols-12 sm:items-start sm:gap-6"
               >
                 <div className="sm:col-span-3">
-                  <span className="inline-block rounded border border-[#C8E0EC] bg-[#EDF5FA] px-2.5 py-1 font-[var(--font-heading)] text-sm font-bold text-[#182649]">
+                  <span className="inline-block rounded border border-[#C8E0EC] bg-[#EDF5FA] px-2.5 py-1 font-heading text-sm font-bold text-[#182649]">
                     {item.year}
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export function HistoryPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {homeContent.values.items.map((value, idx) => (
               <div key={idx} className="rounded-lg border border-slate-200 bg-white p-6">
-                <span className="font-[var(--font-heading)] text-xs font-bold text-[#265399]">
+                <span className="font-heading text-xs font-bold text-[#265399]">
                   0{idx + 1}
                 </span>
                 <h3 className="mt-3 text-base font-bold text-[#182649]">{t(value.title)}</h3>
